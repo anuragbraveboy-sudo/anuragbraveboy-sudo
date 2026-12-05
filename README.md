@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile_banner.svg" width="100%" alt="Kaju Banner">
+  <img src="assets/showcase.svg" width="100%" alt="Krish Kumar Showcase">
 </p>
 
 <p align="center">
@@ -10,12 +10,41 @@
 
 ---
 
+## 🪪 Collector's Holo Card
+
+<p align="center">
+  <img src="assets/holo_card.svg" width="100%" alt="Holo Collector Card">
+</p>
+
+---
+
+## 🏙️ Contribution City
+
+<p align="center">
+  <img src="assets/contribution_city.svg" width="100%" alt="Contribution City">
+</p>
+
+---
+
+## 🌃 Neon Skyline
+
+<p align="center">
+  <img src="assets/neon_skyline.svg" width="100%" alt="Neon Skyline">
+</p>
+
+---
+
+## 🐾 Code Pet
+
+<p align="center">
+  <img src="assets/code_pet.svg" width="100%" alt="Code Pet">
+</p>
+
+---
+
 ## 🙋‍♂️ About Me
 
-Exploring the vast universe of technology through code, open source, and continuous learning. Passionate about building, contributing, and growing every day.
-
-### ⚡ What Drives Me
-Curiosity to explore the unknown, discipline to keep improving, and the ambition to turn ideas into reality. ✨
+Exploring the vast universe of technology through code, open source, and continuous learning. Ranked **#51 in GirlScript Summer of Code (GSSoC)** and actively contributing to **HoloViz / NumFOCUS** ahead of **GSoC 2027**.
 
 ---
 
@@ -38,29 +67,6 @@ Curiosity to explore the unknown, discipline to keep improving, and the ambition
 
 ---
 
-## 📊 GitHub Analytics
-
-<table width="100%" border="0" cellpadding="10" cellspacing="0">
-  <tr>
-    <td width="50%" align="center" valign="middle">
-      <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=anuragbraveboy-sudo&show_icons=true&bg_color=05070f&title_color=00f2fe&icon_color=00f2fe&text_color=9fa8da&border_color=1c233a" alt="Stats">
-    </td>
-    <td width="50%" align="center" valign="middle">
-      <img src="https://github-readme-activity-graph.vercel.app/graph?username=anuragbraveboy-sudo&theme=react&bg_color=05070f&color=00f2fe&line=00f2fe&point=9fa8da&area=true&hide_border=true" alt="Activity Graph">
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="middle">
-      <img src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=anuragbraveboy-sudo&layout=compact&bg_color=05070f&title_color=00f2fe&text_color=9fa8da&border_color=1c233a" alt="Languages">
-    </td>
-    <td width="50%" align="center" valign="middle">
-      <img src="https://github-readme-stats-sigma-five.vercel.app/api/pin/?username=anuragbraveboy-sudo&repo=anuragbraveboy-sudo&theme=radical&bg_color=05070f&title_color=00f2fe&icon_color=00f2fe&text_color=9fa8da&border_color=1c233a" alt="Pinned Repo">
-    </td>
-  </tr>
-</table>
-
----
-
 ## ⚡ Current Focus &amp; Interests
 
 <p align="center">
@@ -69,11 +75,9 @@ Curiosity to explore the unknown, discipline to keep improving, and the ambition
 
 ---
 
-
-
 ## 🤝 Let's Connect
 
-<p align="center">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+<p align="center">I'm always open to discussing new projects, open-source ideas, or collaborations.</p>
 <p align="center">
   <a href="https://www.linkedin.com/in/krish-kumar-95b452399"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://github.com/anuragbraveboy-sudo"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
