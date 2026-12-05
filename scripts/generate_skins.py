@@ -146,6 +146,11 @@ def compute_stats(username: str) -> dict:
     user = _get_json(f"https://api.github.com/users/{username}")
     repos = _get_json(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated")
     pr_search = _get_json(f"https://api.github.com/search/issues?q=author:{username}+is:pr+is:merged")
+    try:
+        issue_search = _get_json(f"https://api.github.com/search/issues?q=author:{username}+is:issue")
+        total_issues = int(issue_search.get("total_count", 0))
+    except Exception:
+        total_issues = 0
 
     lang_counts = collections.Counter()
     total_stars = 0
@@ -199,6 +204,7 @@ def compute_stats(username: str) -> dict:
         "public_repos": int(user.get("public_repos", 0)),
         "stars": total_stars,
         "merged_prs": int(pr_search.get("total_count", 0)),
+        "issues": total_issues,
         "total_contribs": total_contribs,
         "active_days": active_days,
         "busiest_day": busiest,
@@ -565,11 +571,57 @@ def render_code_pet(s: dict) -> str:
 """
 
 
+def render_github_stats(s: dict) -> str:
+    """Render a clean white & green GitHub Stats card matching github-readme-stats."""
+    score = s["total_contribs"] + s["merged_prs"] * 3 + s["stars"] * 2
+    if score >= 1000:
+        grade, dash_offset = "A+", 30
+    elif score >= 500:
+        grade, dash_offset = "A", 55
+    elif score >= 250:
+        grade, dash_offset = "B+", 80
+    else:
+        grade, dash_offset = "B", 110
+
+    rows = [
+        ("Total Stars Earned:", f"{s['stars']:,}", "M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"),
+        ("Total Contributions:", f"{s['total_contribs']:,}", "M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z"),
+        ("Total Merged PRs:", f"{s['merged_prs']:,}", "M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"),
+        ("Total Issues:", f"{s['issues']:,}", "M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm9 3a1 1 0 11-2 0 1 1 0 012 0zm-.25-6.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z"),
+        ("Public Repositories:", f"{s['public_repos']:,}", "M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"),
+    ]
+
+    row_svg = ""
+    for i, (label, val, path_d) in enumerate(rows):
+        y = 64 + i * 25
+        row_svg += f"""
+  <g transform="translate(25, {y})">
+    <svg x="0" y="-12" width="16" height="16" viewBox="0 0 16 16" fill="#41b883">
+      <path fill-rule="evenodd" d="{path_d}"/>
+    </svg>
+    <text x="25" y="0" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="14" font-weight="600" fill="#434d58">{html.escape(label)}</text>
+    <text x="215" y="0" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="14" font-weight="700" fill="#434d58">{html.escape(val)}</text>
+  </g>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none">
+  <rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="#fffefe" stroke="#e4e2e2"/>
+  <text x="25" y="35" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="18" font-weight="600" fill="#41b883">{html.escape(s['name'])}'s GitHub Stats</text>
+  {row_svg}
+  <g transform="translate(405, 102)">
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#41b883" stroke-opacity="0.2" stroke-width="6"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#41b883" stroke-width="6" stroke-dasharray="251.3" stroke-dashoffset="{dash_offset}" stroke-linecap="round" transform="rotate(-90)"/>
+    <text x="0" y="9" text-anchor="middle" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-size="28" font-weight="800" fill="#434d58">{grade}</text>
+  </g>
+</svg>
+"""
+
+
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     stats = compute_stats(USERNAME)
     files = {
         "showcase.svg": render_showcase(stats),
+        "github_stats.svg": render_github_stats(stats),
         "contribution_city.svg": render_contribution_city(stats),
         "holo_card.svg": render_holo_card(stats),
         "neon_skyline.svg": render_neon_skyline(stats),

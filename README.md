@@ -14,7 +14,7 @@ Currently I am serving as a **Google Student Ambassador**.
 ### 📊 Stats
 
 <p align="left">
-  <img src="assets/showcase.svg" width="100%" alt="Krish Kumar's GitHub Stats" />
+  <img src="assets/github_stats.svg" alt="Krish Kumar's GitHub Stats" />
 </p>
 
 ---
