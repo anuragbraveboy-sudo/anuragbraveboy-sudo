@@ -6,7 +6,7 @@
 
 I'm Krish, a B.Tech IT student at **IIIT Vadodara** with a strong focus on open-source software and full-stack development.
 
-- Currently, I am contributing to **HoloViz / NumFOCUS** ahead of **GSoC 2027** and serving as a **Google Student Ambassador**.
+Currently I am serving as a **Google Student Ambassador**.
 - Ranked **#51** overall (and **#1 at IIITV**) in **GirlScript Summer of Code (GSSoC '26)**.
 
 ---
