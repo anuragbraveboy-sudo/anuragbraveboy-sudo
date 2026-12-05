@@ -14,7 +14,7 @@ Currently I am serving as a **Google Student Ambassador**.
 ### 📊 Stats
 
 <p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=anuragbraveboy-sudo&show_icons=true&hide_border=false&title_color=2f80ed&icon_color=2f80ed&text_color=333333&bg_color=ffffff" alt="Krish Kumar's GitHub Stats" />
+  <img src="assets/showcase.svg" width="100%" alt="Krish Kumar's GitHub Stats" />
 </p>
 
 ---
